@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <style>
+        .circleBox{
+            border-radius: 50%;
+            height: 15px;
+            width: 15px;
+            margin-right: 10px;
+        }
+        .circleBox:hover{
+            cursor: pointer;
+        }
+        .silver{
+            background-color: rgb(232, 194, 194);
+        }
+        .red{
+            background-color: brown;
+        }
+        .black{
+            background-color: black;
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+
+<body>
+    <div style="height: 700px;">
+    <div class="container d-flex justify-content-center align-item-center mt-5" >
+    <div class="card" style="width: 18rem;">
+        <img src="./white.png" class="card-img-top" alt="..." id="imgID">
+        <div class="card-body">
+            <p><span class="badge text-bg-secondary" id="badgeColor">BIKE</span></p>
+            <h5 class="card-title">Continental GT 650</h5>
+            <p class="card-text">The Royal Enfield Hunter 350 is an agile, neo-retro urban roadster with a 349cc engine, delivering nimble city handling, punchy torque, and timeless street style..</p>
+            <div class="mb-3">
+                <p>Pick a color : </p>
+                <div class="d-flex ">
+                    <div class="silver circleBox" id="silverBike"></div>
+                    <div class="red circleBox" id="redBike"></div>
+                    <div class="black circleBox" id="blackBike"></div>
+                </div>
+            </div>
+            <a href="#" class="btn btn-secondary" id="btnCart">Add To Cart</a>
+        </div>
+    </div>
+</div>
+</div>
+<script>
+    document.querySelector("#redBike").addEventListener('click', ()=>{
+        document.getElementById("imgID").setAttribute("src", './rebel-red.png')
+        document.querySelector("#badgeColor").classList.remove("text-bg-secondary")
+        document.querySelector("#badgeColor").classList.add("text-bg-danger")
+        document.querySelector("#btnCart").classList.remove("btn-secondary")
+        document.querySelector("#btnCart").classList.add("btn-danger")
+
+    })
+    document.querySelector("#silverBike").addEventListener('click', ()=>{
+        document.getElementById("imgID").setAttribute("src", './white.png')
+        document.querySelector("#badgeColor").classList.remove("text-bg-danger")
+        document.querySelector("#badgeColor").classList.remove("text-bg-success")
+
+        document.querySelector("#badgeColor").classList.add("text-bg-secondary")
+
+        document.querySelector("#btnCart").classList.remove("btn-danger")
+        document.querySelector("#btnCart").classList.remove("btn-success")
+
+        document.querySelector("#btnCart").classList.add("btn-secondary")
+
+    })
+    document.querySelector("#blackBike").addEventListener('click', ()=>{
+        document.getElementById("imgID").setAttribute("src", './black.png')
+        document.querySelector("#badgeColor").classList.remove("text-bg-danger")
+        document.querySelector("#badgeColor").classList.add("text-bg-success")
+        document.querySelector("#btnCart").classList.remove("btn-danger")
+        document.querySelector("#btnCart").classList.add("btn-success")
+
+    })
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</body>
+</html>
